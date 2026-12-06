@@ -28,8 +28,7 @@ internal sealed class BattlegroundsPanel : UserControl
     private readonly Label    _tribes = new();
     private readonly Label    _statsLabel = new();
     private readonly ComboBox _mmr = new() { DropDownStyle = ComboBoxStyle.DropDownList };
-    private readonly CheckBox _enabled = new() { Text = "Показывать оверлей поверх игры", AutoSize = true };
-    private readonly CheckBox _speedOn = new() { Text = "Кнопки скорости и реконнекта в игре (справа снизу)", AutoSize = true };
+    private readonly CheckBox _enabled = new() { Text = "Остальной оверлей поверх игры (панель, доска, ход)", AutoSize = true };
     private readonly ComboBox _preview = new() { DropDownStyle = ComboBoxStyle.DropDownList };
     private readonly NumericUpDown _heroY = new();
     private readonly NumericUpDown _trinketY = new();
@@ -149,13 +148,6 @@ internal sealed class BattlegroundsPanel : UserControl
             Settings.Current.Save();
         };
 
-        _speedOn.Checked = Settings.Current.SpeedButtonsEnabled;
-        _speedOn.CheckedChanged += (_, _) =>
-        {
-            Settings.Current.SpeedButtonsEnabled = _speedOn.Checked;
-            Settings.Current.Save();
-        };
-
         var layoutBox = new GroupBox { Text = "Положение меток (доля высоты окна игры, %)", Size = new Size(450, 240) };
         var grid = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 4, RowCount = 7, Padding = new Padding(4) };
         SetupY(_heroY, Settings.Current.HeroBadgeY, v => Settings.Current.HeroBadgeY = v);
@@ -228,7 +220,7 @@ internal sealed class BattlegroundsPanel : UserControl
 
         panel.Controls.AddRange(new Control[]
         {
-            _game, _tribes, _statsLabel, statsRow, _enabled, _speedOn, layoutBox, _details, source,
+            _game, _tribes, _statsLabel, statsRow, _enabled, layoutBox, _details, source,
         });
     }
 

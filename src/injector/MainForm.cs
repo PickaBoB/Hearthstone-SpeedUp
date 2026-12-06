@@ -13,12 +13,13 @@ namespace GameSpeed;
 public sealed class MainForm : Form
 {
     private const string ProcessName = "Hearthstone";
-    private static readonly double[] Presets = { 1, 2, 3, 8 };
+    private static readonly double[] Presets = { 1, 2, 3, 8, 20 };
     private const SharedCtl.Flags PublishFlags = SharedCtl.Flags.Selective;
 
     private readonly Label    _target = new();
     private readonly Label    _state  = new();
     private readonly Label    _actual = new();
+    private readonly CheckBox _stripOn = new();
     private readonly Button[] _presetButtons = new Button[Presets.Length];
     private readonly Button[] _hotkeyButtons = new Button[Presets.Length];
     private readonly Label    _hotkeyNote = new();
@@ -107,12 +108,25 @@ public sealed class MainForm : Form
         }
         speedBox.Controls.Add(row);
 
+        // The in-game speed strip is a separate thing from the Battlegrounds
+        // overlay: it is useful in any mode, so it gets its own switch here,
+        // on by default, while the rest of the overlay has its own (off).
+        _stripOn.Text = "Кнопки скорости и реконнекта в игре";
+        _stripOn.AutoSize = true;
+        _stripOn.Margin = new Padding(3, 6, 3, 0);
+        _stripOn.Checked = Settings.Current.SpeedButtonsEnabled;
+        _stripOn.CheckedChanged += (_, _) =>
+        {
+            Settings.Current.SpeedButtonsEnabled = _stripOn.Checked;
+            Settings.Current.Save();
+        };
+
         _actual.AutoSize = false;
         _actual.Size = new Size(310, 58);
         _actual.ForeColor = SystemColors.GrayText;
         _actual.Margin = new Padding(3, 8, 3, 0);
 
-        var hotkeyBox = new GroupBox { Text = "Горячие клавиши", Size = new Size(310, 172) };
+        var hotkeyBox = new GroupBox { Text = "Горячие клавиши", Size = new Size(310, 180) };
         var keys = new TableLayoutPanel
         {
             Dock = DockStyle.Fill, ColumnCount = 2, RowCount = Presets.Length,
@@ -151,7 +165,7 @@ public sealed class MainForm : Form
             Margin = new Padding(3, 8, 3, 0),
         };
 
-        panel.Controls.AddRange(new Control[] { _target, _state, speedBox, hotkeyBox, _hotkeyNote, _actual, help });
+        panel.Controls.AddRange(new Control[] { _target, _state, speedBox, _stripOn, hotkeyBox, _hotkeyNote, _actual, help });
         ShowHotkeys();
     }
 
@@ -341,7 +355,7 @@ public sealed class MainForm : Form
     // ---- hotkeys -----------------------------------------------------
 
     // The chords live in the settings as Win32 modifier flags and virtual-key
-    // codes; an edited or truncated settings file falls back to Ctrl+Alt+1..4.
+    // codes; an edited or truncated settings file falls back to Ctrl+Alt+1..5.
     private static int HotkeyMod(int i) =>
         Settings.Current.SpeedHotkeyMods.Length > i ? Settings.Current.SpeedHotkeyMods[i]
                                                     : Native.MOD_CONTROL | Native.MOD_ALT;

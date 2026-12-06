@@ -7,7 +7,7 @@ internal enum ReconnectVisual { Ready, Busy, Error }
 
 /// <summary>
 /// The row of speed buttons over the bottom right corner of the game:
-/// x1 · x2 · x3 · x8, the picked one lit, then a reconnect button. Unlike
+/// x1 · x2 · x3 · x8 · x20, the picked one lit, then a reconnect button. Unlike
 /// the main overlay this window is NOT click-through — the whole point is
 /// that it takes the click — but it is still a layered window, so the
 /// transparent pixels around the pills let the game's own clicks through.
@@ -20,7 +20,7 @@ internal enum ReconnectVisual { Ready, Busy, Error }
 internal sealed class SpeedStripForm : Form
 {
     /// <summary>The same presets the main window offers.</summary>
-    public static readonly double[] Presets = { 1, 2, 3, 8 };
+    public static readonly double[] Presets = { 1, 2, 3, 8, 20 };
 
     /// <summary>A button was clicked: the multiplier it stands for.</summary>
     public event Action<double>? SpeedPicked;

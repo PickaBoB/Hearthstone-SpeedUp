@@ -7,7 +7,7 @@ internal sealed class Settings
 {
     /// <summary>Stats bucket: games of the top N% of players (100 = everyone).</summary>
     public int     MmrPercentile  { get; set; } = 100;
-    public bool    OverlayEnabled { get; set; } = true;
+    public bool    OverlayEnabled { get; set; } = false;
     /// <summary>Badge row heights, as a share of the game window's height.</summary>
     public double  HeroBadgeY     { get; set; } = 0.22;
     public double  TrinketBadgeY  { get; set; } = 0.22;
@@ -43,10 +43,10 @@ internal sealed class Settings
     /// <summary>
     /// The hotkey of each speed preset, as Win32 modifier flags
     /// (MOD_ALT | MOD_CONTROL | MOD_SHIFT | MOD_WIN) and a virtual-key code.
-    /// Defaults: Ctrl+Alt+1..4.
+    /// Defaults: Ctrl+Alt+1..5.
     /// </summary>
-    public int[]   SpeedHotkeyMods { get; set; } = { 0x0003, 0x0003, 0x0003, 0x0003 };
-    public int[]   SpeedHotkeyKeys { get; set; } = { 0x31, 0x32, 0x33, 0x34 };
+    public int[]   SpeedHotkeyMods { get; set; } = { 0x0003, 0x0003, 0x0003, 0x0003, 0x0003 };
+    public int[]   SpeedHotkeyKeys { get; set; } = { 0x31, 0x32, 0x33, 0x34, 0x35 };
     public string? InstallDir     { get; set; }
 
     public static string Dir { get; } = Path.Combine(

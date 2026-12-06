@@ -4,7 +4,7 @@
 розыгрыш карт, атаки, срабатывания эффектов. Всё остальное идёт с обычной
 скоростью: таблица соперников, существа в таверне, наведение на карты.
 
-Скорости: **x1 · x2 · x3 · x8**. Подключается к игре сама.
+Скорости: **x1 · x2 · x3 · x8 · x20**. Подключается к игре сама.
 
 Во второй вкладке — **подсказки по Полям сражений** поверх игры: ранги героев
 и аксессуаров при выборе, сводка по своей доске и список прошлых игр.
@@ -16,7 +16,7 @@
 
 ## Скачать и запустить
 
-1. Скачайте [HearthstoneSpeedUp-v1.0.11.zip](https://github.com/PickaBoB/Hearthstone-SpeedUp/releases/download/v1.0.11/HearthstoneSpeedUp-v1.0.11.zip)
+1. Скачайте [HearthstoneSpeedUp-v1.0.13.zip](https://github.com/PickaBoB/Hearthstone-SpeedUp/releases/download/v1.0.13/HearthstoneSpeedUp-v1.0.13.zip)
    или откройте [последний релиз](https://github.com/PickaBoB/Hearthstone-SpeedUp/releases/latest).
 2. Распакуйте архив в отдельную папку. Оставьте вместе
    `HearthstoneSpeedUp.exe`, `gsunity64.dll` и папку `sim\` — она нужна для
@@ -27,7 +27,7 @@
    Если игра уже была открыта при первом запуске программы, перезапустите её:
    оверлею нужен `Power.log`, а игра включает его запись только при запуске.
 4. Дождитесь надписи «Подключено» и выберите скорость. Скорость можно
-   переключать и прямо в игре: кнопки **x1 · x2 · x3 · x8** в правом нижнем
+   переключать и прямо в игре: кнопки **x1 · x2 · x3 · x8 · x20** в правом нижнем
    углу (отключаются во вкладке «Поля сражений»).
 
 Кнопка **↻** справа от скоростей — **автореконнект для пропуска боя**. Она
@@ -45,11 +45,16 @@
 | Ctrl+Alt+2 | x2       |
 | Ctrl+Alt+3 | x3       |
 | Ctrl+Alt+4 | x8       |
+| Ctrl+Alt+5 | x20      |
 
 Строка «Сейчас» в окне показывает текущую скорость игры и что происходит:
 «идёт действие» — ускорено, «простой, x1» — обычная скорость.
 
 ## Поля сражений
+
+Кнопки скорости и реконнекта поверх игры включаются отдельной галкой на
+вкладке «Скорость» — она включена по умолчанию. Остальной оверлей ниже
+включается своим переключателем и по умолчанию выключен.
 
 Вкладка «Поля сражений» читает `Power.log` игры и рисует поверх неё:
 
@@ -187,8 +192,8 @@ docs/TECHNICAL.md          техническое описание
 
 Speeds up **Battlegrounds combat** and **played-out actions** (card plays,
 attacks, triggers) in Hearthstone while the leaderboard, tavern minions and
-card hovering keep their normal pace. Presets x1 / x2 / x3 / x8,
-Ctrl+Alt+1..4 in game, with remappable hotkeys and optional in-game speed buttons.
+card hovering keep their normal pace. Presets x1 / x2 / x3 / x8 / x20,
+Ctrl+Alt+1..5 in game, with remappable hotkeys and optional in-game speed buttons.
 
 The Battlegrounds overlay also provides:
 

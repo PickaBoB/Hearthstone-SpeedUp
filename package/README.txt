@@ -13,8 +13,13 @@ HearthstoneSpeedUp — ускорение боя и розыгрыша в Hearth
    Windows сразу запросит права администратора: они нужны для внедрения
    модуля и автореконнекта. Устанавливать .NET не нужно, всё внутри.
 3. Программа сама найдёт Hearthstone и подключится к нему.
-4. Выберите скорость: x1, x2, x3 или x8.
-   Из игры: Ctrl+Alt+1 / 2 / 3 / 4.
+4. Выберите скорость: x1, x2, x3, x8 или x20.
+   Из игры: Ctrl+Alt+1 / 2 / 3 / 4 / 5.
+
+Кнопки скорости и реконнекта поверх игры включаются галкой
+«Кнопки скорости и реконнекта в игре» на вкладке «Скорость» (включена).
+Остальной оверлей — отдельный переключатель на вкладке «Поля сражений»,
+по умолчанию выключен.
 
 Автореконнект (пропуск боя)
 ---------------------------
@@ -61,7 +66,7 @@ https://github.com/PickaBoB/HearthstoneSpeedUp
 English
 -------
 Unzip, keep both files together, run HearthstoneSpeedUp.exe. It finds
-Hearthstone by itself. Pick x1 / x2 / x3 / x8 (Ctrl+Alt+1..4 in game).
+Hearthstone by itself. Pick x1 / x2 / x3 / x8 / x20 (Ctrl+Alt+1..5 in game).
 Only Battlegrounds combat and played-out actions are sped up.
 This modifies the game client and breaks Blizzard's Terms of Use —
 your account may be banned. Use at your own risk.
